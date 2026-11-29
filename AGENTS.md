@@ -16,7 +16,7 @@ This file is the authoritative briefing for any AI agent working on this project
 Dockerfile                — multi-stage image (Alpine build, distroless runtime)
 CLAUDE.md                 — symlink → AGENTS.md (Claude Code auto-loads this)
 .dockerignore             — Docker build context exclusions
-.goreleaser.yaml          — goreleaser config; cross-builds Linux/Windows archives on `v*` tags
+.goreleaser.yaml          — goreleaser config; cross-builds static (cgo off) Linux/Windows archives on `v*` tags, version-stamped like `make build`
 codecov.yml               — Codecov config; informational (non-blocking) project & patch coverage; ignores cmd/gen-example
 .github/
   workflows/
