@@ -28,7 +28,7 @@ edit `.xmind` files directly on disk.
 
 ### Building
 
-- Go 1.26.1 or later
+- Go 1.26.11 or later
 
 ### Using
 
