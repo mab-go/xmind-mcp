@@ -59,7 +59,8 @@ make build
 
 The binary is written to `./bin/xmind-mcp` with version metadata from
 `git` (see the `build` target in the `Makefile`). A plain
-`go build ./cmd/xmind-mcp` also works but omits those ldflags.
+`go build ./cmd/xmind-mcp` also works; without those ldflags, it takes the
+version, commit and commit date from the build information Go records.
 
 > **Note:** A multi-platform container image is published to
 > [GHCR](https://github.com/mab-go/xmind-mcp/pkgs/container/xmind-mcp) on

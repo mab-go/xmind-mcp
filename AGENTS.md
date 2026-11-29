@@ -60,8 +60,8 @@ internal/
       update_integration_test.go — MapWriter paths through the handlers (no-match close, post-open tool errors, zip-entry preservation, a wrong-shaped field: reads work, saves refused)
       testhelpers_test.go — TestMain (fails fast if the fixture is a Git LFS stub) and copyFixture
   version/
-    version.go            — build metadata (Version, Commit, Date) injected via ldflags
-    version_test.go       — ShortCommit cuts Commit to 12 characters and keeps a shorter one whole
+    version.go            — build metadata (Version, Commit, Date) injected via ldflags; values they leave unset come from Go's build info (fillFromBuildInfo), so `go install …@vX.Y.Z` reports its version
+    version_test.go       — ShortCommit cuts Commit to 12 characters and keeps a shorter one whole; fillFromBuildInfo fills only values the ldflags left unset
   xmind/
     types.go              — Go structs mirroring the content.json schema
     json_codec.go         — custom JSON: per-type field tables with decode policies; unknown and undecodable keys kept raw; the save check (checkSavable)
