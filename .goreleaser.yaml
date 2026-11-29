@@ -3,10 +3,18 @@ version: 2
 builds:
   - main: ./cmd/xmind-mcp
     binary: xmind-mcp
+    # Static binaries, as in the Dockerfile. With cgo on, the native
+    # linux/amd64 build links the runner's glibc and fails to start on older
+    # glibc and on musl systems such as Alpine.
+    env:
+      - CGO_ENABLED=0
+    # Stamp the same formats as `make build` and the Docker image: the tag as
+    # `git describe` prints it (v1.2.3) and the build date in UTC (YYYY-MM-DD).
+    # {{.Version}} drops the "v", and {{.Date}} is a full RFC 3339 timestamp.
     ldflags:
-      - -X github.com/mab-go/xmind-mcp/internal/version.Version={{.Version}}
+      - -X github.com/mab-go/xmind-mcp/internal/version.Version={{.Tag}}
       - -X github.com/mab-go/xmind-mcp/internal/version.Commit={{.FullCommit}}
-      - -X github.com/mab-go/xmind-mcp/internal/version.Date={{.Date}}
+      - -X github.com/mab-go/xmind-mcp/internal/version.Date={{ time "2006-01-02" }}
     goos:
       - linux
       - windows
