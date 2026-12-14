@@ -9,6 +9,3 @@ coverage:
     patch:
       default:
         informational: true
-
-ignore:
-  - "cmd/gen-example/**"
