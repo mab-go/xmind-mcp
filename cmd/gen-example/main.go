@@ -1,6 +1,6 @@
-// gen-example generates the example mind map used for the
-// xmind-mcp README screenshot. It calls the xmind package directly — no MCP,
-// no LLM — so the file can be regenerated at any time with:
+// gen-example generates an example mind map of the xmind-mcp project,
+// docs/example.xmind. It calls the xmind package directly — no MCP, no LLM —
+// so the file can be regenerated at any time with:
 //
 //	go run ./cmd/gen-example [output-path]
 //
@@ -183,7 +183,7 @@ func buildSheet() xmind.Sheet {
 	// Branch 3: XMind Features
 	//
 	// What the server can read and write. Each leaf is decorated with the
-	// XMind feature it describes — the screenshot IS the proof.
+	// XMind feature it describes — the map IS the proof.
 	// ═══════════════════════════════════════════════════════════════════════
 
 	topicMarkup := topic("Topic Markup",

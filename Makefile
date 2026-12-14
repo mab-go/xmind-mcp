@@ -9,6 +9,7 @@ VERSION_PKG := $(MODULE)/internal/version
 GOLANGCI    := $(BIN)/golangci-lint
 GOIMPORTS   := $(BIN)/goimports
 GOCYCLO     := $(BIN)/gocyclo
+BANNER      := docs/banner
 # Pinned golangci-lint release for reproducible `make lint`; bump if unsupported on current Go (see go.mod).
 # v2.6.x binaries were built with Go 1.25 and reject go.mod go 1.26+; use v2.9+ for Go 1.26 toolchains.
 GOLANGCI_LINT_VERSION ?= v2.11.3
@@ -38,6 +39,7 @@ OPEN ?= $(shell command -v xdg-open 2>/dev/null || echo "open")
         build install run gen-example \
         test test\:cover fuzz \
         lint lint\:fix fmt vet cyclo \
+        banner banner\:check banner\:lint \
         mod\:tidy mod\:verify \
         clean clean\:cache clean\:all \
         versions
@@ -150,6 +152,20 @@ vet: ## Run go vet
 cyclo: ## Run gocyclo; run 'make setup' first
 	@test -x $(GOCYCLO) || (echo "Run 'make setup' to install gocyclo" && exit 1)
 	$(GOCYCLO) -over 10 .
+
+#------------------------------------------------------------------------------
+# Banner
+#------------------------------------------------------------------------------
+
+banner: ## Draw the README banner, the social preview and the mark into docs/banner
+	GOWORK=off go -C $(BANNER) run . -out .
+
+banner\:check: ## Require the committed banner SVGs to match what the program draws
+	GOWORK=off go -C $(BANNER) run . -out . -check
+
+banner\:lint: ## Lint the banner program, a module of its own
+	@test -x $(GOLANGCI) || (echo "Run 'make setup' to install golangci-lint" && exit 1)
+	cd $(BANNER) && GOTOOLCHAIN=$(TOOLCHAIN_FOR_TOOLS) $(abspath $(GOLANGCI)) run --config $(abspath .golangci.yml) ./...
 
 #------------------------------------------------------------------------------
 # Module
