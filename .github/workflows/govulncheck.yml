@@ -1,0 +1,26 @@
+name: govulncheck
+
+# govulncheck covers the Go standard library as well as modules, so it
+# catches binaries built on a Go release with known fixes.
+on:
+  push:
+  pull_request:
+  schedule:
+    # Weekly, so a new advisory fails a run without waiting for a push.
+    - cron: "0 14 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  govulncheck:
+    name: govulncheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+          cache: true
+      - run: make vuln

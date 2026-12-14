@@ -389,6 +389,9 @@ make run
 # Fuzz the parsers, 30s per target (override: FUZZTIME=2m)
 make fuzz
 
+# Scan dependencies and the Go standard library for known vulnerabilities
+make vuln
+
 # Redraw the README banner after changing docs/banner; see its README
 make banner
 ```
