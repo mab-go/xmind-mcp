@@ -36,7 +36,7 @@ OPEN ?= $(shell command -v xdg-open 2>/dev/null || echo "open")
 
 .PHONY: help \
         setup \
-        build install run gen-example \
+        build install run \
         test test\:cover fuzz \
         lint lint\:fix fmt vet cyclo \
         banner banner\:check banner\:lint \
@@ -104,10 +104,6 @@ install: ## Run go install with same ldflags as 'build' target
 
 run: ## Run via go run (optional: ARGS="--flags")
 	go run -ldflags "$(LDFLAGS)" ./cmd/xmind-mcp $(ARGS)
-
-OUT ?= docs/example.xmind
-gen-example: ## Write example mind map to docs/example.xmind (override: OUT=...)
-	go run ./cmd/gen-example $(OUT)
 
 #------------------------------------------------------------------------------
 # Test
