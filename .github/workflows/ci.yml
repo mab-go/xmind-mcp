@@ -56,3 +56,32 @@ jobs:
         with:
           name: cyclomatic-complexity
           path: cyclo.txt
+
+  # The banner program in docs/banner is a module of its own, so the jobs above skip it.
+  banner:
+    name: banner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: docs/banner/go.mod
+          cache-dependency-path: docs/banner/go.sum
+      - run: make banner:check
+      - uses: golangci/golangci-lint-action@v9
+        with:
+          version: v2.11.3
+          working-directory: docs/banner
+
+  # Go may compile x + y*z as one fused multiply-add on a CPU that has one, which rounds
+  # differently. The banner must be the same bytes everywhere, so its check runs on arm64 too.
+  banner-arm64:
+    name: banner-arm64
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: docs/banner/go.mod
+          cache-dependency-path: docs/banner/go.sum
+      - run: make banner:check

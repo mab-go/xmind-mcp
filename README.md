@@ -1,3 +1,7 @@
+![xmind-mcp: Say the word. Mind the map. A surveyor's plat of a mind map: its root
+topic a brass point of beginning, its topics monuments and pins joined by lettered
+bearings, and one monument found and a new pin set from it in brass.](docs/banner/banner.svg)
+
 # xmind-mcp
 
 <p align="center">
@@ -17,10 +21,6 @@ edit `.xmind` files directly on disk.
 > endorsed by, or sponsored by SUPERMIND PTE. LIMITED, the maker of XMind. The
 > XMind name is used only to identify the app and file format this server
 > works with.
-
-<p align="center">
-  <img src="docs/xmind-mcp-repo-mind-map.png" alt="A mind map overview of the xmind-mcp project" width="85%" />
-</p>
 
 ------------------------------------------------------------------------
 
@@ -388,6 +388,9 @@ make run
 
 # Fuzz the parsers, 30s per target (override: FUZZTIME=2m)
 make fuzz
+
+# Redraw the README banner after changing docs/banner; see its README
+make banner
 ```
 
 The primary test fixture is located at `testdata/kitchen-sink.xmind`. It
