@@ -22,6 +22,7 @@ codecov.yml               — Codecov config; informational (non-blocking) proje
   workflows/
     ci.yml                — test (+ coverage across packages with -coverpkg=./..., uploaded to Codecov), lint, cyclomatic-complexity report artifact, and the banner's check and lint (its check on arm64 too) on push and PR
     docker-publish.yml    — multi-platform image build and push to GHCR
+    govulncheck.yml       — `make vuln` on push, PR and weekly: known vulnerabilities in dependencies and the Go standard library
     release.yml           — goreleaser release on `v*` tag push (binaries to GitHub Releases)
 cmd/
   xmind-mcp/
@@ -453,6 +454,8 @@ The pure parsers and converters (whole-number arguments, summary ranges, note HT
 ### Verification before you finish
 
 Treat a change as incomplete until **`make build test lint`** passes locally. The Makefile runs **golangci-lint** (including **revive**); do not rely on `go test` alone to catch style and API-surface rules. `make lint` runs golangci-lint on `go.mod`'s Go (`GOTOOLCHAIN`), as CI does: on a newer local Go, its standard library makes the linter panic.
+
+**Vulnerabilities:** `make vuln` runs [govulncheck](https://go.dev/doc/security/vuln/) on `go.mod`'s Go, so it scans the standard library the binaries are built with, not a newer local one. Run it after changing `go.mod`'s Go version or a dependency. CI runs it on every push and pull request, and weekly, so a new advisory fails a run without waiting for a push. A standard-library finding is fixed by a newer Go patch release: when you move `go.mod`'s `go` line, move the Dockerfile's `golang:` image, the README's Go prerequisite and `docs/banner/go.mod` with it.
 
 **The banner:** `make build test lint` doesn't see `docs/banner`, a module of its own. After changing it, run `make banner` to redraw the SVGs, then `make banner:check` and `make banner:lint`. Never edit the SVGs by hand. The program must write the same bytes on every CPU: round every product or quotient that may reach a sum where it is computed (`float64(y*z)`), and measure lengths with `math.Sqrt`, never `math.Hypot` (see `docs/banner/README.md`).
 
