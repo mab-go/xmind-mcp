@@ -1,6 +1,6 @@
 module github.com/mab-go/xmind-mcp/docs/banner
 
-go 1.26.11
+go 1.26.12
 
 require github.com/mab-go/pinax v0.1.0
 
