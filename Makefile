@@ -26,7 +26,8 @@ GOVULNCHECK_VERSION ?= v1.10.0
 GO_MOD_VERSION := $(shell grep -E '^go ' go.mod | head -1 | awk '{print $$2}')
 TOOLCHAIN_FOR_TOOLS ?= go$(GO_MOD_VERSION)
 
-VERSION := $(shell git describe --tags --always --dirty 2>/dev/null || echo "dev")
+# A tag name can hold characters the shell acts on, and recipes pass it to a shell: take a plain name, else "dev".
+VERSION := $(shell git describe --tags --always --dirty 2>/dev/null | LC_ALL=C grep -Ex '[A-Za-z0-9][A-Za-z0-9._+-]*' || echo "dev")
 COMMIT  := $(shell git rev-parse HEAD 2>/dev/null || echo "unknown")
 DATE    := $(shell date -u +%Y-%m-%d)
 
@@ -97,17 +98,17 @@ setup: ## Install required Go tools into ./bin (project-local)
 
 build: ## Build binary to ./bin/xmind-mcp with version ldflags
 	@mkdir -p $(BIN)
-	go build -o $(BINARY) -ldflags "$(LDFLAGS)" ./cmd/xmind-mcp
+	go build -o $(BINARY) -ldflags '$(LDFLAGS)' ./cmd/xmind-mcp
 
 install: ## Run go install with same ldflags as 'build' target
-	go install -ldflags "$(LDFLAGS)" ./cmd/xmind-mcp
+	go install -ldflags '$(LDFLAGS)' ./cmd/xmind-mcp
 
 #------------------------------------------------------------------------------
 # Run
 #------------------------------------------------------------------------------
 
 run: ## Run via go run (optional: ARGS="--flags")
-	go run -ldflags "$(LDFLAGS)" ./cmd/xmind-mcp $(ARGS)
+	go run -ldflags '$(LDFLAGS)' ./cmd/xmind-mcp $(ARGS)
 
 #------------------------------------------------------------------------------
 # Test
